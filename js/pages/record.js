@@ -27,10 +27,10 @@ function renderRecord(c){
     return`<th class="tk ${g?"":"ng"}" ${t.grp?`style="box-shadow:inset 0 3px 0 ${iloColor(c,t.iloId)}"`:""}><div class="tn">${esc(t.name||"Task")}</div><div class="tm">${esc(iloCode(c,t.iloId))} · ${esc(wFmt(t.weight))}%${t.grp?` of ${esc(wFmt(t.grp.w))}%`:""} · /${esc(t.total)}</div><button class="gsw ${g?"on":""}" data-given="${t.id}" role="switch" aria-checked="${g}" title="${g?`Given${givenDate(sec,t)?" on "+esc(givenDate(sec,t)):""} in this section. Tap twice to undo.`:"Not yet given. Tap to mark it given."}"><i></i>${g?"Given":"Not yet"}</button>${g?`<div class="gprog" title="${done} of ${A.length} encoded"><span style="width:${A.length?done/A.length*100:0}%;background:${done===A.length?"var(--pass)":"#e0a03a"}"></span></div>`:""}</th>`};
   tc.innerHTML=`${sectionBar(c,sec,true)}
     <div class="rtools">
-      ${E.length?`<button class="tprog ${view.stripOpen?"open":""}" id="tpBtn" aria-expanded="${!!view.stripOpen}" aria-controls="tpStrip"><b>${gN} of ${E.length}</b> tasks given<span class="tpbars" aria-hidden="true">${E.map(e=>`<i class="${full(e)?"on":e.members.some(m=>isGiven(sec,m))?"half":""}"></i>`).join("")}</span>${nextE?`<span class="tpnext">Next: ${esc(nextE.members[0].name||"Task")}</span>`:`<span class="tpnext done">All given</span>`}<span aria-hidden="true">▾</span></button>`:""}
-      <span class="grow"></span>
+      ${E.length?`<button class="tprog ${view.stripOpen?"open":""}" id="tpBtn" title="${nextE?`Next: ${esc(nextE.members[0].name||"Task")}`:"All tasks given"}" aria-expanded="${!!view.stripOpen}" aria-controls="tpStrip"><span class="tpl">Tasks given</span><b class="num">${gN}/${E.length}</b><span class="tpbars" aria-hidden="true">${E.map(e=>`<i class="${full(e)?"on":e.members.some(m=>isGiven(sec,m))?"half":""}"></i>`).join("")}</span><span aria-hidden="true">▾</span></button>`:""}
+      <div class="rtright">
       ${sec.students.length?`<label class="rsearch"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input id="q" type="search" placeholder="Find a student" value="${esc(searchQ)}" aria-label="Find a student by name or SR-Code"></label>
-      <details class="menu right showm"><summary>Show: ${esc(showLbl)}${nHelp?` <span class="helpb">${nHelp} need${nHelp===1?"s":""} help</span>`:""}</summary><div class="mlist">
+      <details class="menu right showm"><summary title="Show" aria-label="Show: ${esc(showLbl)}"><svg class="fic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>${esc(showLbl)}${nHelp?` <span class="helpb">${nHelp} need${nHelp===1?"s":""} help</span>`:""}</summary><div class="mlist">
         <div class="mhead">Students</div>
         <div class="showseg" role="group" aria-label="Students">${showItem("f:all","Everyone",sec.students.length)}${showItem("f:active","Active",A.length)}${nDrp?showItem("f:drp","Dropped",nDrp):""}</div>
         <div class="mhead">Alerts <span>active students</span></div>
@@ -54,7 +54,7 @@ function renderRecord(c){
         <label><input type="radio" name="rv" value="cards" ${cards?"checked":""}> Student cards</label>
         <label><input type="checkbox" id="detTgl" ${det?"checked":""}> Show details (accumulated, final, highest)</label>
         <label><input type="checkbox" id="ngTgl" ${view.showNG?"checked":""}> Show tasks not yet given</label></div></details>
-    </div>
+    </div></div>
     ${E.length&&view.stripOpen?`<div id="tpStrip">${taskStrip(c,sec)}</div>`:""}
     <div class="card" id="pastePanel" hidden><h2>Paste student list</h2>
       <p class="hint">Copy the SR-Code and Name columns from Excel or Google Sheets and paste them here, one student per line. A leading "No." column is ignored, and students already in this section are skipped.</p>
