@@ -1,0 +1,19 @@
+/* class-day calendar (attendance) */
+.datebtn{font-weight:600;display:inline-flex;gap:6px;align-items:center}
+.calpop{position:absolute;z-index:40;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:12px;width:292px}
+.calhd{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.calgrid .dw{font-size:11px;color:var(--muted);padding:2px 0}.calgrid .dw.cls{color:var(--teal);font-weight:700}
+.calgrid .cd{padding:0;height:34px;border-radius:8px;border:1px solid transparent;background:none;font-variant-numeric:tabular-nums;position:relative}
+.calgrid .cd:disabled,.calgrid .cd:disabled:hover{color:var(--muted);opacity:.3;cursor:not-allowed;pointer-events:none;border-color:transparent;background:none;font-weight:400}
+.calgrid .cd:not(.cls):disabled{text-decoration:line-through}
+.calgrid .cd.cls:not(:disabled){background:var(--teal-bg);color:var(--teal);font-weight:700}
+.calgrid .cd.cls:not(:disabled):hover{border-color:var(--teal)}
+.calgrid .cd.rec::after{content:"";position:absolute;left:50%;bottom:4px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--accent)}
+.calgrid .cd.td{border-color:var(--line)}
+.calgrid .cd.on{background:var(--teal)!important;color:var(--surface)!important}
+.calkey{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:12px}
+.calkey i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.calkey .k1{background:var(--teal-bg);border:1px solid var(--teal)}.calkey .k2{background:var(--accent);border-radius:50%}
+.offsched{display:flex;flex-direction:column;gap:6px;border-color:#e3a33a;background:color-mix(in srgb,#e3a33a 10%,var(--surface))}
+.offsched .offitem{display:inline-flex;gap:8px;align-items:center;font-size:13px}

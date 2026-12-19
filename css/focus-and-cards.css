@@ -1,0 +1,54 @@
+/* focus encoding */
+.focus{position:fixed;inset:0;z-index:25;background:var(--bg);display:flex;flex-direction:column}
+.focus .fh,.focus .ff{background:var(--surface);padding:12px max(16px,env(safe-area-inset-left,0px))}
+.focus .fh{border-bottom:1px solid var(--line)}
+.focus .ff{border-top:1px solid var(--line);padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+.focus .fin{max-width:640px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:10px}
+.focus .ftop{display:flex;gap:10px;align-items:center}
+.focus .ftop>div{flex:1;min-width:0}
+.focus .ftop select{font-family:var(--display);font-weight:800;font-size:18px;padding:4px 6px;border-color:transparent;background:transparent}
+.focus .ftop select:hover{border-color:var(--line)}
+.focus .fx{width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:10px}
+.focus .fprog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.focus .fprog b{color:var(--ink)}
+.focus .fl{flex:1;overflow:auto;padding:12px 16px}
+.focus .fl .fin{gap:8px}
+.focus .fr{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.focus .fr:focus-within{border:2px solid var(--accent);padding:9px 11px;box-shadow:var(--shadow)}
+.focus .fr .nm{flex:1;min-width:0}
+.focus .fr .nm div:first-child{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.focus .fr .nm div:last-child{font-size:12px;color:var(--muted);font-family:var(--mono)}
+.focus .fr input{width:88px;height:50px;text-align:center;font-family:var(--mono);font-size:21px;font-weight:600;border-radius:10px;flex:none}
+.focus .fr input:focus{background:var(--edit)}
+.focus .fr input.blank{border-style:dashed}
+.focus .fr input.bad{border-color:var(--fail);background:var(--fail-bg)}
+.focus .fbtns{display:flex;gap:10px}
+.focus .fbtns button{flex:1;height:46px}
+/* student cards (phones) */
+.scards{display:flex;flex-direction:column;gap:10px}
+.stcard{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;text-align:left;width:100%;white-space:normal;font-weight:400;color:var(--ink)}
+.stcard:hover{color:var(--ink)}
+.stcard.g-pass{border-left-color:var(--pass)}.stcard.g-rem{border-left-color:var(--warn)}.stcard.g-fail{border-left-color:var(--fail)}.stcard.g-inc{border-left-color:var(--inc)}
+.stcard.drp{background:var(--inc-bg);opacity:.85}
+.stcard .ct{display:flex;gap:10px;align-items:flex-start}
+.stcard .ct>div:first-child{flex:1;min-width:0}
+.stcard .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stcard .sr{font-size:12px;color:var(--muted);font-family:var(--mono)}
+.gbadge{flex:none;min-width:68px;padding:6px 8px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--inc-bg);color:var(--inc)}
+.gbadge b{font-family:var(--mono);font-size:18px;line-height:1}
+.gbadge span{font-size:11px}
+.gbadge.g-pass{background:var(--pass-bg);color:var(--pass)}.gbadge.g-rem{background:var(--warn-bg);color:var(--warn)}.gbadge.g-fail{background:var(--fail-bg);color:var(--fail)}
+.stcard .meta{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.stcard .meta b{color:var(--ink)}
+.stcard .al{font-size:12.5px;padding:6px 10px;border-radius:8px}
+.recbottom{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(to bottom,transparent,var(--bg) 30%)}
+.recbottom button{flex:1;height:46px}
+#setBtn{display:inline-flex;align-items:center;gap:7px}
+@media (max-width:700px){
+  .bar{gap:8px 10px;flex-wrap:nowrap}.who{display:none}.brand{font-size:18px;white-space:nowrap}.save{font-size:11.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #setBtn{width:38px;height:36px;padding:0;justify-content:center}#setBtn .lbl{display:none}
+  .tools{gap:6px}.tools .menu>summary{padding:7px 9px}.menu>summary::after{margin-left:6px}
+  .tools .grow{display:none}.tools select.flt{flex:0 1 auto;max-width:48%}.tools .q{flex:1 1 140px;width:auto}
+  .menu .mlist{position:fixed;left:16px;right:16px;top:auto;bottom:16px;width:auto;max-height:70vh;overflow:auto}
+  .menu.right .mlist{left:16px;right:16px}
+}

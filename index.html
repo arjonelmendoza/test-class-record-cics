@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Class Record</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<!-- Styles: tokens.css holds the colors and fonts; theme.css (last) holds the redesign refinements. -->
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/login.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/tables.css">
+<link rel="stylesheet" href="css/panels.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/overview-settings.css">
+<link rel="stylesheet" href="css/focus-and-cards.css">
+<link rel="stylesheet" href="css/grade-slips-print.css">
+<link rel="stylesheet" href="css/tasks-editor.css">
+<link rel="stylesheet" href="css/record-alerts.css">
+<link rel="stylesheet" href="css/results.css">
+<link rel="stylesheet" href="css/analysis.css">
+<link rel="stylesheet" href="css/admin.css">
+<link rel="stylesheet" href="css/item-analysis.css">
+<link rel="stylesheet" href="css/risk-report.css">
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="css/today.css">
+<link rel="stylesheet" href="css/attendance.css">
+<link rel="stylesheet" href="css/print-export.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/calendar.css">
+<link rel="stylesheet" href="css/record.css">
+<link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+
+<div id="app"></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div id="printArea" aria-hidden="true"></div>
+
+<!-- Libraries -->
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docx-preview@0.3.5/dist/docx-preview.min.js"></script>
+
+<!-- App scripts. Keep this order: each file can use what the files above it define.
+     config.js holds the Firebase settings and allowed email domains. boot.js starts the app and must stay last. -->
+<script src="js/config.js"></script>
+<script src="js/core/core.js"></script>
+<script src="js/core/auth.js"></script>
+<script src="js/core/grades.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/pages/today.js"></script>
+<script src="js/pages/record.js"></script>
+<script src="js/pages/course-home.js"></script>
+<script src="js/pages/settings.js"></script>
+<script src="js/record/focus-encoding.js"></script>
+<script src="js/record/student-cards.js"></script>
+<script src="js/record/grade-slips.js"></script>
+<script src="js/record/alerts.js"></script>
+<script src="js/record/given.js"></script>
+<script src="js/pages/results.js"></script>
+<script src="js/admin/admin.js"></script>
+<script src="js/admin/admin-pages.js"></script>
+<script src="js/record/paste-scores.js"></script>
+<script src="js/reports/ilo-attainment.js"></script>
+<script src="js/reports/insights.js"></script>
+<script src="js/reports/rankings.js"></script>
+<script src="js/reports/exam-analysis.js"></script>
+<script src="js/reports/forms.js"></script>
+<script src="js/pages/attendance.js"></script>
+<script src="js/reports/print-export.js"></script>
+<script src="js/reports/export-excel.js"></script>
+<script src="js/reports/risk-report.js"></script>
+<script src="js/reports/item-analysis.js"></script>
+<script src="js/reports/seat-plan.js"></script>
+<script src="js/setup/share-import.js"></script>
+<script src="js/setup/backup.js"></script>
+<script src="js/reports/compare.js"></script>
+<script src="js/reports/summary.js"></script>
+<script src="js/setup/tasks-editor.js"></script>
+<script src="js/setup/course-setup.js"></script>
+<script src="js/boot.js"></script>
+</body>
+</html>

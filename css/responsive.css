@@ -1,0 +1,37 @@
+@media (max-width:1100px){.pale button span{display:none}.pgrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* tablets: sidebar shrinks to icons with short labels; the course picker moves to the top bar */
+@media (max-width:1100px) and (min-width:761px){
+  .shell{grid-template-columns:84px minmax(0,1fr)}
+  .rail{padding:14px 6px 10px;align-items:center}
+  .rbrand{padding:0 0 12px}.rbt,.rhead,.cpick.side{display:none}
+  .ritem{flex-direction:column;gap:3px;width:72px;padding:8px 0;font-size:11px;text-align:center;justify-content:center}
+  .ritem .rl{display:none}.ritem .rs{display:block}
+  .acct>summary{padding:10px 0 0;justify-content:center}.rail .acn{display:none}
+  .rail .acct .mlist{left:calc(100% + 8px);bottom:0}
+  .cpick.top{display:block}
+  .topbar{padding:14px 24px 2px}
+  .main{padding:8px 24px 48px}
+  .offline,.remind,.demo,#annBar:not([hidden]){margin:8px 24px 0}
+}
+
+/* phones: sidebar becomes a bottom tab bar */
+@media (max-width:760px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .rail{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;overflow:visible;flex-direction:row;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));gap:2px;border-right:none;border-top:1px solid var(--line)}
+  .rbrand,.rhead,.cpick.side,.rgrow,.rail>.acct,.rail [data-rail="settings"]{display:none}
+  .ritem{flex-direction:column;gap:2px;width:auto;flex:1;min-width:0;padding:6px 0;font-size:10.5px;justify-content:center;text-align:center}
+  .ritem .rl{display:none}.ritem .rs{display:block;white-space:nowrap}
+  .smain{padding-bottom:84px}
+  .topbar{padding:10px 16px 4px;flex-wrap:nowrap}.topbar .save{display:none}
+  .cpick.top{display:block;flex:1;min-width:0}.cpick>summary{max-width:100%}
+  .cpick.top .cdesc{display:none}
+  .mobacct{display:block}
+  .main{padding:8px 16px 40px}
+  .offline,.remind,.demo,#annBar:not([hidden]){margin:6px 16px 0}
+  .row3,.rulegrid{grid-template-columns:minmax(0,1fr)}
+  .chead{align-items:flex-start}
+  .hacts{width:100%}.hacts .primary{flex:1}
+  .attnav .grow{flex-basis:100%;order:-1}
+}

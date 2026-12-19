@@ -1,0 +1,11 @@
+/* Print and export */
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.pcard{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:18px;border:none;border-radius:20px;background:var(--surface);text-align:left;white-space:normal;box-shadow:var(--lift);color:var(--ink)}
+.pcard:hover{color:var(--ink);box-shadow:0 0 0 2px var(--accent)}
+.ph2{display:flex;align-items:center;gap:10px}.ph2 b{font-size:16px}.pd{font-size:13px;font-weight:400}.pm{font-size:12.5px;color:var(--muted);font-weight:400;margin-top:auto}
+.fic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;font:800 11px var(--mono);background:var(--bg);flex:none}
+.fic.XLS{background:var(--pass-bg);color:var(--pass)}.fic.DOC{background:var(--teal-bg);color:var(--teal)}.fic.PDF{background:var(--fail-bg);color:var(--fail)}
+.tplmini{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.tplmini .fic{width:32px;height:32px}
+.tplmini span:last-child{display:flex;flex-direction:column;min-width:0}.tplmini small{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.arpill.c1{background:var(--teal-bg);color:var(--teal)}.arpill.c1.zero{background:var(--bg);color:var(--muted)}.arn.c1{background:#0f5c6e;color:#fff}.arkey .k1{background:#0f5c6e}

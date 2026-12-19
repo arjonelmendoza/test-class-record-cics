@@ -1,0 +1,84 @@
+/* ===== 2026 redesign: page-level refinements. Loaded last, so it wins over older rules. ===== */
+body{font-family:var(--body);font-size:14px}
+.card h2{font-family:var(--display);font-size:19px;font-weight:700}
+button.primary{font-weight:600}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.tw{border-radius:14px}
+th{background:var(--head-bg)}
+.rec th.sticky,.rec2 thead th{background:var(--head-bg)}
+.dlg-bg{background:rgba(18,16,17,.5);backdrop-filter:blur(2px)}
+.toast{border-radius:12px;box-shadow:var(--shadow)}
+.empty{border-radius:var(--radius)}
+.warnbox,.checks{border-radius:12px}
+.menu .mlist{border-radius:12px}
+
+/* login */
+.login{background:var(--bg)}
+.login .card{border-radius:20px;padding:36px 30px;box-shadow:var(--shadow);gap:14px}
+.login h1{color:var(--ink);font-size:32px}
+.gbtn{min-height:48px;border-radius:12px}
+
+/* Today */
+.today{gap:26px}
+.hello{font-size:clamp(30px,3.6vw,40px)}
+.nextup{background:#1a1617;border-radius:20px}
+:root[data-theme="dark"] .nextup{background:#262122;border:1px solid var(--line)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .nextup{background:#262122;border:1px solid var(--line)}}
+.nextup .primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.todo{gap:10px}
+.todoh{margin:0 0 2px;font:700 15px var(--body);color:var(--muted)}
+.tdo{border:1px solid var(--line);border-radius:16px;box-shadow:none}
+.tdo:hover{box-shadow:0 0 0 2px var(--accent);border-color:transparent}
+.ccard{border:1px solid var(--line);border-radius:18px;box-shadow:none}
+.ccard:hover{box-shadow:0 0 0 2px var(--accent);border-color:transparent}
+.cbar{background:var(--hover)}
+
+/* Class record */
+.secbar{gap:6px}
+.schip{border-radius:10px;font-weight:500}
+.schip.on{color:var(--surface)}
+.rtools{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.rtools>button,.rtools>.menu>summary,.rsearch{min-height:40px;border-radius:10px}
+.rsum{display:flex;gap:8px;flex-wrap:wrap;font-size:13px}
+.rsum span{padding:5px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.rsum span[class]{border-color:transparent}
+.rsum b{font-weight:700}
+.rcard{border-radius:16px}
+.rec2 input.sc{border-radius:9px}
+.rec2 thead th{border-bottom:1px solid var(--line)}
+.sidep{border-radius:16px}
+.tstrip{border-radius:16px}
+
+/* Reports · Results: the "On this page" list becomes a row of jump links */
+.resbar{border-radius:14px}
+.reslay{grid-template-columns:minmax(0,1fr);gap:14px}
+.resnav{position:static;flex-direction:row;flex-wrap:wrap;gap:6px}
+.resnav .mhead{display:none}
+.resnav button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;min-height:34px;font-size:13px}
+.resnav button:hover{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
+.rtile{border-radius:14px;padding:13px 14px}
+.ilocard{border-radius:14px}
+.ilocard.nm{background:var(--surface);border-width:1.5px}
+.cqibox{border-style:solid;background:var(--fail-bg)}
+
+/* Attendance, print and export */
+.tl,.pcard{border:1px solid var(--line);box-shadow:none}
+.pcard:hover{box-shadow:0 0 0 2px var(--accent);border-color:transparent}
+
+/* Admin */
+.adminbar{background:var(--surface);color:var(--ink);border-bottom:1px solid var(--line)}
+.adminbar .brand{color:var(--ink);font-family:var(--display)}
+.adminbar .who{color:var(--muted)}
+.adminbar button{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.adminbar .modesw{background:var(--bg);border-color:var(--line)}
+.adminbar .modesw button{color:var(--muted)}.adminbar .modesw button.on{background:var(--ink);color:var(--surface)}
+.admnav button.on{background:var(--accent-soft);color:var(--accent)}
+
+/* fixes after first look */
+.topbar .grow{flex:1}
+.rtools .grow{flex:1 1 0;min-width:0}
+.rsearch{width:auto;flex:0 1 170px;min-width:140px}
+.rtile.st-pass{background:var(--pass-bg)}.rtile.st-rem{background:var(--warn-bg)}.rtile.st-fail{background:var(--fail-bg)}.rtile.st-inc{background:var(--inc-bg)}
+.rtile.st-pass b,.rtile.st-pass span{color:var(--pass)}.rtile.st-rem b,.rtile.st-rem span{color:var(--warn)}.rtile.st-fail b,.rtile.st-fail span{color:var(--fail)}.rtile.st-inc b,.rtile.st-inc span{color:var(--inc)}
+.cpick .citem span.cb{display:grid;place-items:center;font-size:12px;font-weight:700;-webkit-line-clamp:unset}
+.cpick .citem.on span.cb{color:#fff}
