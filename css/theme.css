@@ -82,3 +82,40 @@ th{background:var(--head-bg)}
 .rtile.st-pass b,.rtile.st-pass span{color:var(--pass)}.rtile.st-rem b,.rtile.st-rem span{color:var(--warn)}.rtile.st-fail b,.rtile.st-fail span{color:var(--fail)}.rtile.st-inc b,.rtile.st-inc span{color:var(--inc)}
 .cpick .citem span.cb{display:grid;place-items:center;font-size:12px;font-weight:700;-webkit-line-clamp:unset}
 .cpick .citem.on span.cb{color:#fff}
+
+/* Class record · "Show" filter dropdown: compact */
+.showm .mlist{width:272px;padding:8px;gap:2px}
+.showm .mhead{display:flex;align-items:baseline;gap:6px;padding:6px 8px 4px}
+.showm .mhead span{text-transform:none;letter-spacing:0;font-weight:400;color:var(--muted)}
+.showseg{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:3px;padding:3px;margin:0 0 6px;border-radius:10px;background:var(--bg)}
+.menu .mlist .showseg button{flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:44px;padding:5px 4px;border-radius:8px;text-align:center;font-size:12.5px;font-weight:500}
+.menu .mlist .showseg button .cnt{margin:0;padding:0;background:none;font-size:11.5px}
+.menu .mlist .showseg button.on{background:var(--surface);color:var(--accent);box-shadow:0 1px 3px rgba(26,22,23,.12)}
+.alrows{display:flex;flex-direction:column;gap:1px}
+.menu .mlist .alrows button{flex-direction:row;align-items:center;gap:10px;min-height:36px;padding:5px 8px;border-radius:8px;font-size:13.5px}
+.alrows .sil{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.showm .cnt{margin-left:auto;min-width:24px;padding:1px 7px;border-radius:999px;background:var(--bg);text-align:center;box-sizing:border-box;font:600 12px var(--mono);color:var(--muted)}
+.menu .mlist .alrows button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.alrows button.on .cnt{background:var(--surface);color:var(--accent)}
+.alrows button.zero{color:var(--muted)}.alrows button.zero .alic{opacity:.4}
+.menu .mlist .alhelp{flex-direction:row;align-items:center;gap:8px;margin-top:6px;padding:8px;border-top:1px solid var(--line);border-radius:0 0 8px 8px;color:var(--muted);font-size:12.5px}
+.alhelp span{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1.5px solid currentColor;font-size:11px;font-weight:700;flex:none}
+.menu .mlist .alhelp:hover{color:var(--ink)}
+
+/* Course home · Needs your attention, grouped by section */
+.atth{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.attcard .attn{gap:0;font-size:14px}
+.attcard .attn li{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-top:1px solid var(--line);flex-wrap:nowrap}
+.attcard .attn li:first-child{border-top:none;padding-top:4px}
+.atic{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:9px;font-weight:800}
+.at-fail .atic{background:var(--fail-bg);color:var(--fail)}
+.at-warn .atic{background:var(--warn-bg);color:var(--warn)}
+.at-info .atic{background:var(--inc-bg);color:var(--inc)}
+.atb{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;padding-top:4px}
+.atm{color:var(--muted)}
+.atchips{display:flex;gap:6px;flex-wrap:wrap}
+.atchip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 11px;border-radius:999px;font-size:13px;font-weight:500;background:var(--surface)}
+.atchip b{font:600 12px var(--mono);color:var(--warn)}
+.atchip:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
+.atbtn{flex:none;font-size:13px;min-height:38px}
+@media (max-width:700px){.attcard .attn li{flex-wrap:wrap}.atb{flex:1 1 200px}.atbtn{margin-left:42px}}
