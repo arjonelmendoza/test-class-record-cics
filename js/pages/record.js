@@ -22,7 +22,7 @@ function renderRecord(c){
   if(openStudent&&!sec.students.some(s=>s.id===openStudent))openStudent=null;
   // class stats
   let sum=0,n=0,pass=0,rem=0,low=0,inc=0;A.forEach(st=>{const m=midOf(c,sec,st);if(m&&m.status==="ok"){sum+=m.grade;n++;m.grade>=75?pass++:m.grade>=70?rem++:low++}else if(m&&m.status==="INC")inc++});
-  const showItem=(key,label,count,extra="")=>`<button data-show="${key}" class="${(key==="f:"+f&&!af)||key==="a:"+af&&af?"on":""}" data-keep>${extra}${label}<b class="cnt">${count}</b></button>`;
+  const showItem=(key,label,count,extra="")=>{const on=(key==="f:"+f&&!af)||key==="a:"+af&&af;return`<button data-show="${key}" class="${on?"on":""}${count?"":" zero"}" aria-pressed="${!!on}" data-keep>${extra}<span class="sil">${label}</span><b class="cnt">${count}</b></button>`};
   const thTask=t=>{const g=isGiven(sec,t),done=A.filter(st=>num(st.scores?.[t.id])!==null).length;
     return`<th class="tk ${g?"":"ng"}" ${t.grp?`style="box-shadow:inset 0 3px 0 ${iloColor(c,t.iloId)}"`:""}><div class="tn">${esc(t.name||"Task")}</div><div class="tm">${esc(iloCode(c,t.iloId))} · ${esc(wFmt(t.weight))}%${t.grp?` of ${esc(wFmt(t.grp.w))}%`:""} · /${esc(t.total)}</div><button class="gsw ${g?"on":""}" data-given="${t.id}" role="switch" aria-checked="${g}" title="${g?`Given${givenDate(sec,t)?" on "+esc(givenDate(sec,t)):""} in this section. Tap twice to undo.`:"Not yet given. Tap to mark it given."}"><i></i>${g?"Given":"Not yet"}</button>${g?`<div class="gprog" title="${done} of ${A.length} encoded"><span style="width:${A.length?done/A.length*100:0}%;background:${done===A.length?"var(--pass)":"#e0a03a"}"></span></div>`:""}</th>`};
   tc.innerHTML=`${sectionBar(c,sec,true)}
@@ -32,11 +32,11 @@ function renderRecord(c){
       ${sec.students.length?`<label class="rsearch"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input id="q" type="search" placeholder="Find a student" value="${esc(searchQ)}" aria-label="Find a student by name or SR-Code"></label>
       <details class="menu right showm"><summary>Show: ${esc(showLbl)}${nHelp?` <span class="helpb">${nHelp} need${nHelp===1?"s":""} help</span>`:""}</summary><div class="mlist">
         <div class="mhead">Students</div>
-        ${showItem("f:all","Everyone",sec.students.length)}${showItem("f:active","Active only",A.length)}${nDrp?showItem("f:drp","Dropped only",nDrp):""}
-        <div class="mhead">Alerts (active students)</div>
-        ${showItem("a:__help","Need help",nHelp,`<span class="alic al-fail" aria-hidden="true">!</span>`)}
-        ${ALL.map(k=>showItem("a:"+k[0],k[3],kinds[k[0]]||0,alIcon(k,0))).join("")}
-        <hr><button id="alHelp" data-keep>What the alert icons mean</button></div></details>`:""}
+        <div class="showseg" role="group" aria-label="Students">${showItem("f:all","Everyone",sec.students.length)}${showItem("f:active","Active",A.length)}${nDrp?showItem("f:drp","Dropped",nDrp):""}</div>
+        <div class="mhead">Alerts <span>active students</span></div>
+        <div class="alrows" role="group" aria-label="Alerts">${showItem("a:__help","Need help",nHelp,`<span class="alic al-fail" aria-hidden="true">!</span>`)}
+        ${ALL.map(k=>showItem("a:"+k[0],k[3],kinds[k[0]]||0,alIcon(k,0))).join("")}</div>
+        <button id="alHelp" class="alhelp" data-keep><span aria-hidden="true">?</span>What the icons mean</button></div></details>`:""}
       <details class="menu right"><summary>+ Students</summary><div class="mlist">
         <button id="addSt">Add a student<small>Type the SR-Code and name in the side panel</small></button>
         <button id="pasteBtn">Paste student list<small>SR-Code and Name columns from Excel or Google Sheets</small></button>

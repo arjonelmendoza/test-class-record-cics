@@ -3,11 +3,13 @@ const dShort=t=>new Date(t).toLocaleDateString("en-US",{month:"short",day:"numer
 function renderOverview(c){
   const tc=$("#tabc"),A=[];
   if(c.tasks.length&&!weightOk(c))A.push(["var(--fail)",`Task weights add up to ${pc(weightSum(c))}%. Final grades appear only when they total 100%.`,"Fix weights",()=>goTab("setup")]);
-  const cannot={};
+  const cannot={};let blankTot=0;
   c.sections.forEach(sec=>{
     const act=activeOf(sec);
-    c.tasks.filter(t=>isGiven(sec,t)).forEach(t=>{const b=act.filter(st=>num(st.scores?.[t.id])===null).length;
-      if(b)A.push(["var(--warn)",`<b>${esc(sec.name)}</b>: ${esc(taskLabel(c,t))} is marked Given but ${b} score${b===1?" is":"s are"} blank.`,"Encode now",()=>{view.sectionId=sec.id;saveView();openFocus(c,sec,t.id)}])});
+    const bl=c.tasks.filter(t=>isGiven(sec,t)).map(t=>[t,act.filter(st=>num(st.scores?.[t.id])===null).length]).filter(x=>x[1]);
+    if(bl.length){const go=t=>()=>{view.sectionId=sec.id;saveView();openFocus(c,sec,t.id)};
+      A.push(["var(--warn)",`<b>${esc(sec.name)}</b> <span class="atm">· ${bl.length} given task${bl.length===1?" has":"s have"} blank scores</span>`,"Encode blanks",go(bl[0][0]),bl.map(([t,b])=>[taskLabel(c,t),b,go(t)])]);
+      blankTot+=bl.reduce((a,x)=>a+x[1],0)}
     let bad=0;act.forEach(st=>{const r=calc(c,st);if(r.bad)bad++;else if(!r.complete&&r.hi<75&&c.tasks.length)cannot[sec.id]=(cannot[sec.id]||0)+1});
     const ov=act.filter(st=>attOver(c,sec,st));if(ov.length)A.push(["var(--fail)",`<b>${esc(sec.name)}</b>: ${ov.length} student${ov.length===1?" is":"s are"} over the absence limit (${fmt(attLimit(c),1)} hours of unexcused absence): ${ov.slice(0,3).map(st=>esc(st.name)).join("; ")}${ov.length>3?"…":""}.`,"Attendance",()=>{view.attView="sum";goTab("attend",sec.id)}]);
     if(bad)A.push(["var(--fail)",`<b>${esc(sec.name)}</b>: ${bad} student${bad===1?" has":"s have"} an invalid score (not a number, or higher than the total).`,"Review",()=>goTab("record",sec.id)]);
@@ -17,6 +19,7 @@ function renderOverview(c){
     A.push(["var(--fail)",`${tot} student${tot===1?"":"s"} can no longer reach 75 (${cn.map(([id,n])=>`${esc(c.sections.find(s=>s.id===id).name)}: ${n}`).join(", ")}). Talk with them about REM or other options.`,"See list",()=>{view.resScope=top;goTab("results",top)}])}
   const wg=c.sections.filter(s=>c.tasks.some(t=>isGiven(s,t))),lk=wg.filter(s=>s.midLock);
   if(lk.length&&lk.length<wg.length){const un=wg.filter(s=>!s.midLock);A.push(["var(--muted)",`Midterm grades are locked in ${lk.length} of ${wg.length} sections. Not locked yet: ${un.map(s=>esc(s.name)).join(", ")}.`,"Open",()=>goTab("record",un[0].id)])}
+  const rank=col=>col==="var(--fail)"?0:col==="var(--warn)"?1:2;A.sort((a,b)=>rank(a[0])-rank(b[0]));
   const SH=8;
   const cards=c.sections.map(sec=>{
     const act=activeOf(sec),drp=sec.students.length-act.length;let on=0,rem=0,low=0,inc=0;const mids=[];
@@ -32,13 +35,14 @@ function renderOverview(c){
   }).join("");
   const il=c.ilos.length&&c.sections.length?iloStats(c,{students:c.sections.flatMap(s=>s.students)}).ilos:[];
   tc.innerHTML=`${gsCard(c,"overview")}
-    <section class="card" aria-labelledby="atT"><h2 id="atT">Needs your attention</h2>
-      ${A.length?`<ul class="attn">${A.slice(0,SH).map(([col,txt,lab],i)=>`<li><span class="dot" style="background:${col}"></span><span>${txt}</span><button class="link" data-ai="${i}">${lab}</button></li>`).join("")}</ul>${A.length>SH?`<p class="sm">…and ${A.length-SH} more. Open each section's Class record to see them.</p>`:""}`
+    <section class="card attcard" aria-labelledby="atT"><div class="atth"><h2 id="atT">Needs your attention</h2>${blankTot?`<span class="pill st-rem">${blankTot} blank score${blankTot===1?"":"s"}</span>`:""}</div>
+      ${A.length?`<ul class="attn">${A.slice(0,SH).map(([col,txt,lab,,ch],i)=>{const k=rank(col)===0?"fail":rank(col)===1?"warn":"info";return`<li class="at-${k}"><span class="atic" aria-hidden="true">${k==="info"?"i":"!"}</span><div class="atb"><div>${txt}</div>${ch?`<div class="atchips">${ch.map(([l,n],j)=>`<button class="atchip" data-ac="${i}:${j}" aria-label="Encode ${esc(l)}, ${n} blank">${esc(l)} <b>${n}</b></button>`).join("")}</div>`:""}</div><button class="${k==="info"?"":"primary"} atbtn" data-ai="${i}">${lab}</button></li>`}).join("")}</ul>${A.length>SH?`<p class="sm">…and ${A.length-SH} more. Open each section's Class record to see them.</p>`:""}`
         :`<p class="hint">Nothing needs your attention right now.</p>`}</section>
     ${c.sections.length?`<div class="seccards">${cards}</div>`:""}
     ${il.length?`<section class="card"><h2>ILO attainment, all sections</h2><div class="chips">${il.map(x=>`<span class="pill ${x.result==="Met"?"st-pass":x.result==="Not met"?"st-fail":"st-inc"}">${esc(x.i.code)} · ${x.result==="Pending"?"Pending":`${fmt(x.pct,0)}% · ${x.result}`}</span>`).join("")}</div>
       <p class="hint">Share of active students in all sections who attained each ILO, against its target. See Results for each section, with CQI suggestions.</p></section>`:""}`;
   tc.querySelectorAll("[data-ai]").forEach(b=>b.onclick=()=>A[+b.dataset.ai][3]());
+  tc.querySelectorAll("[data-ac]").forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.ac.split(":").map(Number);A[i][4][j][2]()});
   tc.querySelectorAll("[data-osec]").forEach(b=>b.onclick=()=>goTab("record",b.dataset.osec));
   tc.querySelectorAll("[data-att]").forEach(b=>b.onclick=()=>{view.attView="take";goTab("attend",b.dataset.att)});
   tc.querySelectorAll("[data-enc]").forEach(b=>b.onclick=()=>{view.sectionId=b.dataset.enc;saveView();openFocus(c,c.sections.find(s=>s.id===b.dataset.enc))});
