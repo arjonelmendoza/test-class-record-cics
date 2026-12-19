@@ -152,3 +152,38 @@ th{background:var(--head-bg)}
 .nclist li>.num{width:64px;font-weight:600}
 .nclist li>span:nth-child(2){flex:1;display:flex;flex-direction:column}
 .nclist small{color:var(--muted);font-size:12.5px}
+
+/* Class record toolbar: task progress on the left, the controls stay together on the right and wrap as one group */
+.rtools{align-items:center}
+.rtools .tprog{flex:0 1 auto;min-width:0}
+.tprog .tpnext{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rtright{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.rtright .rsearch{flex:0 1 190px;min-width:150px}
+.rtright>.menu>summary{white-space:nowrap}
+.menu>summary:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+@media (max-width:760px){.rtright{width:100%;margin-left:0;justify-content:flex-start}.rtright .rsearch{flex:1 1 100%;order:5}}
+
+/* More menu: tidier items */
+.rtright .menu .mlist{width:300px}
+.menu .mlist label{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;font-size:13.5px;cursor:pointer}
+.menu .mlist label:hover{background:var(--hover)}
+.menu .mlist label input{width:16px;height:16px;min-height:0;margin:0;accent-color:var(--accent);flex:none}
+
+/* search box: one focus ring on the box, none on the text field inside it */
+.rsearch input,.rsearch input:focus,.rsearch input:focus-visible{outline:none;border:none;box-shadow:none;min-height:0;height:100%}
+.rsearch:focus-within{outline:none;border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);color:var(--ink)}
+
+/* Class record toolbar on one line */
+.tprog{gap:8px;padding:0 12px}
+.tprog .tpl{color:var(--muted);font-size:13px}
+.tprog .tpbars i{width:10px}
+.showm>summary{display:inline-flex;align-items:center;gap:6px}
+.showm>summary .fic{color:var(--muted);flex:none}
+@media (min-width:901px){
+  .rtools{flex-wrap:nowrap}
+  .rtools .tprog{flex:none}
+  .rtright{flex:1 1 auto;flex-wrap:nowrap;min-width:0}
+  .rtright .rsearch{flex:1 1 180px;min-width:110px;max-width:280px}
+}
+.showm>summary svg.fic{width:16px!important;height:16px!important;min-width:0;margin:0;padding:0;border:none;background:none}
+@media (max-width:1180px) and (min-width:901px){.tprog .tpl{display:none}.rtright .rsearch{min-width:140px}}
